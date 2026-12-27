@@ -1,0 +1,235 @@
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-700.css';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'] *));
+
+@theme {
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+    /* Biru DompetKu, diambil dari site map dan dokumen persona */
+    --color-brand-25: #f5f9ff;
+    --color-brand-50: #ebf2ff;
+    --color-brand-100: #d9e7fd;
+    --color-brand-200: #b9d4fc;
+    --color-brand-300: #7fb2ff;
+    --color-brand-500: #2f80ed;
+    --color-brand-700: #1455b8;
+    --color-brand-800: #0f4596;
+    --color-brand-900: #0b3576;
+
+    /* Peran warna. Nilai mode gelapnya ada di blok [data-theme='dark'] */
+    --color-page: #f5f9ff;
+    --color-surface: #ffffff;
+    --color-raised: #ffffff;
+    --color-toast: #14213d;
+    --color-accent: #1455b8;
+    --color-on-brand: #d9e7fd;
+    --color-ink: #14213d;
+    --color-muted: #55658a;
+
+    /* Hanya untuk makna: pemasukan, pengeluaran berlebih, budget menipis */
+    --color-good: #0b7a53;
+    --color-good-soft: #e3f6ee;
+    --color-bad: #c93636;
+    --color-bad-fill: #c93636;
+    --color-bad-soft: #fdecec;
+    --color-warn: #8f5600;
+    --color-warn-soft: #fff3dc;
+    --color-warn-fill: #f2a600;
+}
+
+/* Warna kategori dan grafik, satu pasang untuk tiap mode */
+:root {
+    color-scheme: light;
+    --cat-2f80ed: #2f80ed;
+    --cat-f47230: #f47230;
+    --cat-00b894: #00b894;
+    --cat-f2a600: #f2a600;
+    --cat-ee7fac: #ee7fac;
+    --cat-008a17: #008a17;
+    --cat-6a4ce2: #6a4ce2;
+    --cat-7a8ba8: #7a8ba8;
+}
+
+[data-theme='dark'] {
+    color-scheme: dark;
+
+    --color-page: #0b1424;
+    --color-surface: #121d33;
+    --color-raised: #2f4876;
+    --color-toast: #263a60;
+    --color-accent: #8fbcff;
+    --color-ink: #e8eefb;
+    --color-muted: #a3b2d1;
+
+    /* Biru muda di mode terang menjadi biru malam untuk latar dan garis */
+    --color-brand-25: #17243e;
+    --color-brand-50: #1b2c4d;
+    --color-brand-100: #263a60;
+    --color-brand-200: #3b5588;
+    --color-brand-700: #1956b9;
+    --color-brand-800: #2a6cd8;
+
+    --color-good: #4fd0a0;
+    --color-good-soft: #12352f;
+    --color-bad: #ff9191;
+    --color-bad-fill: #cf3f3f;
+    --color-bad-soft: #3f2030;
+    --color-warn: #ffc65c;
+    --color-warn-soft: #3a2d17;
+
+    --cat-2f80ed: #338ced;
+    --cat-f47230: #e76624;
+    --cat-00b894: #00a888;
+    --cat-f2a600: #d28e05;
+    --cat-ee7fac: #e24d8b;
+    --cat-008a17: #0aac23;
+    --cat-6a4ce2: #9887ef;
+}
+
+@layer base {
+    body {
+        @apply bg-page text-ink font-sans antialiased;
+    }
+    :focus-visible {
+        outline: 3px solid var(--color-brand-300);
+        outline-offset: 2px;
+    }
+    button:not(:disabled),
+    [role='button'],
+    select,
+    label:has(input[type='radio']) {
+        cursor: pointer;
+    }
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .card {
+        @apply rounded-2xl border border-brand-100 bg-surface;
+    }
+    .btn {
+        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors disabled:opacity-60;
+    }
+    .btn-primary {
+        @apply bg-brand-700 text-white hover:bg-brand-800;
+    }
+    .btn-soft {
+        @apply bg-brand-50 text-accent hover:bg-brand-100;
+    }
+    .btn-line {
+        @apply border border-brand-200 bg-surface text-accent hover:bg-brand-50;
+    }
+    .btn-danger {
+        @apply bg-bad-fill text-white hover:brightness-90;
+    }
+    .btn-danger-soft {
+        @apply bg-bad-soft text-bad hover:brightness-95;
+    }
+    .icon-btn {
+        @apply inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-accent hover:bg-brand-50;
+    }
+    .label {
+        @apply mb-1.5 block text-sm font-medium text-ink;
+    }
+    .input {
+        @apply block min-h-11 w-full rounded-xl border border-brand-200 bg-surface px-3.5 py-2 text-base text-ink placeholder:text-muted/70 focus:border-brand-500 focus:outline-3 focus:outline-brand-100 sm:text-sm;
+    }
+    .input[aria-invalid='true'] {
+        @apply border-bad;
+    }
+    .link {
+        @apply font-semibold text-accent underline-offset-4 hover:underline;
+    }
+    .badge {
+        @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap;
+    }
+    .h2 {
+        @apply text-base font-semibold text-ink;
+    }
+
+    /* Jahitan dompet: ciri visual kartu saldo dan splash */
+    .stitch {
+        position: relative;
+    }
+    .stitch::before {
+        content: '';
+        position: absolute;
+        inset: 8px;
+        border: 1.5px dashed rgb(127 178 255 / 0.45);
+        border-radius: 1.1rem;
+        pointer-events: none;
+    }
+
+    /* Dialog: lembar dari bawah di HP, kotak di tengah pada layar lebar */
+    dialog {
+        @apply m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-y-auto rounded-t-3xl bg-surface p-0 text-ink sm:m-auto sm:max-w-lg sm:rounded-3xl;
+    }
+    dialog::backdrop {
+        background: rgb(11 53 118 / 0.45);
+    }
+    [data-theme='dark'] dialog::backdrop {
+        background: rgb(0 0 0 / 0.6);
+    }
+    dialog[open] {
+        animation: sheet 0.22s ease-out;
+    }
+}
+
+@keyframes sheet {
+    from {
+        transform: translateY(24px);
+        opacity: 0;
+    }
+}
+
+@keyframes splash-bar {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+/* Transisi mode terang/gelap, dijalankan dari theme.change() di app.js */
+::view-transition-old(root) {
+    animation: none;
+}
+
+::view-transition-new(root) {
+    animation: theme-fade-in 0.3s ease;
+    mix-blend-mode: normal;
+}
+
+@keyframes theme-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+/* Matikan transisi tombol sebentar supaya semua warna berganti bersamaan */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+    transition: none !important;
+}
+
+.theme-fade,
+.theme-fade * {
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
